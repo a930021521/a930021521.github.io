@@ -755,13 +755,14 @@
 
   /* ---------- skill levels (descriptions depend on 單板 / 雙板; submitted value = "Lv.N 描述") ---------- */
   const LEVELS = {
-    '單板': ['第一次滑雪，或學過但忘光光了', '能用後刃、前刃推坡與落葉飄', '能在初級道連續轉彎，能自己搭纜車', '能在中級道穩定轉彎、控制速度', '能刻滑，開始挑戰陡坡、公園或粉雪'],
-    '雙板': ['第一次滑雪，或學過但忘光光了', '能用八字停下、轉彎', '能在初級道連續八字轉彎，開始平行式', '能在中級道平行式轉彎', '能刻滑，開始挑戰陡坡、蘑菇或粉雪']
+    '單板': ['從來沒學過', '學過但忘光光', '能用後刃、前刃推坡與落葉飄', '能在初級道連續轉彎，能自己搭纜車', '能在中級道穩定轉彎、控制速度', '能刻滑，開始挑戰陡坡、公園或粉雪'],
+    '雙板': ['從來沒學過', '學過但忘光光', '能用八字停下、轉彎', '能在初級道連續八字轉彎，開始平行式', '能在中級道平行式轉彎', '能刻滑，開始挑戰陡坡、蘑菇或粉雪']
   };
   function renderLevels(disc) {
     const list = LEVELS[disc] || LEVELS['雙板'];
     $$('#level-field input[name="level"]').forEach(r => {
-      const n = +r.dataset.lv, d = list[n - 1];
+      const n = +r.dataset.lv, d = list[n];
+      if (!d) return;
       r.value = `Lv.${n} ${d}`;
       r.nextElementSibling.nextElementSibling.textContent = d;
     });
